@@ -1,0 +1,58 @@
+\section{Target motion}
+
+The baseline takes an initial position \(\mathbf{p}_0=(x_0,y_0)\) in metres and
+a constant velocity \(\mathbf{v}=(v_x,v_y)\) in metres per second. It computes
+the true position at time \(t\) seconds as
+\[
+    \mathbf{p}(t)=\mathbf{p}_0+\mathbf{v}t.
+\]
+The target speed is the magnitude \(\lVert\mathbf{v}\rVert_2\). The
+measurement routine receives the sequence of true positions for the chosen
+sample times.
+
+\section{Sensor updates and measurement noise}
+
+The sensor updates at step zero and at every subsequent multiple of
+\(k\), where \(k\) is the positive integer update interval in steps. For a
+regular simulation step of duration \(\Delta t\) seconds, this corresponds
+to an update period of \(k\Delta t\) seconds and a rate of
+\(1/(k\Delta t)\) Hz. The baseline schedules updates by step index.
+
+At each update step \(j\), the routine adds independent zero-mean Gaussian
+draws with standard deviation \(\sigma\) to the two true coordinates. The
+noise setting defaults to zero. An optional seed initializes the NumPy
+random generator so a run can be repeated with the same inputs. At each step
+\(i\), the recorded measurement \(\mathbf{m}_i\) is the most recent noisy
+position sample, with \(j=k\lfloor i/k\rfloor\).
+The hold preserves both the sampled position and its noise until the next
+update. It does not extrapolate the target's motion.
+
+\section{Position error}
+
+For each pair of true and measured positions, the simulator computes
+\[
+    e_i=\lVert\mathbf{p}(t_i)-\mathbf{m}_i\rVert_2.
+\]
+The error is expressed in metres. The routine returns one error series. The
+update schedule identifies which errors occur at updates and which occur
+between them.
+
+One proposed summary is the root mean square of the error magnitudes
+\cite{nist-rms}. For a group of \(n\) samples, the position RMSE is the
+square root of the mean of the squared \(e_i\) values, expressed in metres.
+It can be computed separately for update steps and steps between updates.
+
+For regular steps, the model gives
+\(\mathbf{p}(t_i)-\mathbf{m}_i = \mathbf{v}(i-j)\Delta t-\boldsymbol{\varepsilon}_j\),
+where \(\boldsymbol{\varepsilon}_j\) is the noise vector drawn at update \(j\).
+At an update, the error magnitude is the norm of the noise vector. With
+noise disabled, the error between updates equals the distance travelled since
+the last sample. These relationships follow from the model equations.
+
+\section{Planned experiments}
+
+The planned sweeps vary measurement noise, update interval and target speed
+one at a time while holding the other settings fixed. Runs with noise will
+be repeated using recorded seeds. The intended comparisons use update-step
+and between-update errors separately. Trajectory plots will show the true
+and held measured positions as distinct series.

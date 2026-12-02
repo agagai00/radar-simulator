@@ -1,0 +1,25 @@
+Radar is an active sensing technique that transmits electromagnetic energy
+and uses the returned signal to infer properties such as range
+\cite{nasa-remote-sensing}. The National Weather Service's description of
+pulse transmission and scan patterns illustrates that a radar can transmit
+many pulses while updating its coverage of a scene \cite{nws-radar}.
+In this simulation, the update rate is the frequency of position reports.
+
+The Radar Simulator project examines how discrete measurements represent
+the position of a moving target \cite{radar-simulator}. A measurement can
+differ from the true position when it is taken because of measurement noise.
+As the target moves, a held measurement can also differ from the current
+position because it describes an earlier point on the trajectory.
+
+\section{Research questions}
+
+\begin{enumerate}
+    \item How does measurement noise affect target position accuracy?
+    \item How does sensor update rate affect target position accuracy?
+    \item How does target speed affect target position accuracy?
+\end{enumerate}
+
+The baseline uses one moving target and one stationary sensor in two
+dimensions. Its scope is direct position measurement in Cartesian coordinates.
+A comparison of the true and measured positions over time is planned for the
+experimental stage.

@@ -193,3 +193,77 @@ author's implementation using the Windows project virtual environment
 (Python 3.14.4, pytest 9.1.1). All five tests passed.
 
 Checked: I implemented and reviewed the Issue #5 changes and confirmed all five tests pass.
+
+## 2026-12-01 - LaTeX course report draft
+
+Codex adapted the copied thesis template into the CSC 492 Radar Simulator
+report for Abdullah Gagai. The draft describes the baseline and leaves the
+sweeps, plots, and research conclusions pending. The repository was used as
+the project citation. The linked wiki could not be retrieved, so the original
+research references and missing course details are marked as TODOs.
+
+Actual verification: ran the five baseline tests using Python 3.14.4 and
+pytest 9.1.1. All five passed. Checked that the LaTeX inputs and citation keys
+resolve to local files and entries. Attempted the PDF build from paper/.
+Neither latexmk nor pdflatex was available on PATH, so no PDF was produced.
+
+## 2026-12-01 - LaTeX title-page build fix
+
+Codex inspected the failed MiKTeX log and the blank-pages include. The log
+reported a line-break error at the input following the title page. The class
+issued forced line breaks for empty school and college fields. Both title
+layouts now start those lines explicitly, preserving the blank-page setup.
+
+Actual verification: ran pdfLaTeX, Biber, and two more pdfLaTeX passes from
+paper/. All exited successfully and produced main.pdf with 11 pages.
+
+## 2026-12-01 - Paper review and source update
+
+Codex checked the baseline implementation and tests against the paper,
+expanded the model and verification descriptions, and cited the MathWorks
+and NumPy documentation identified in the reading log. The wiki Reading
+page could not be retrieved. Remaining source details and sweep results
+are marked as pending.
+
+Actual verification: all five baseline tests passed with Python 3.14.4
+and pytest 9.1.1. pdfLaTeX and Biber completed from paper/, and Biber
+processed three citations. The final PDF has 11 pages. The final log
+reported a duplicate page destination warning.
+
+## 2026-12-01 - Reviewed wiki sources in the paper
+
+Codex used the eleven confirmed sources in the wiki's Reading.md to add
+nine bibliography entries and cite them in the relevant chapters. The
+NumPy URL now points to the reviewed v2.2 documentation. The existing
+citation style was retained.
+
+Actual verification: matched all 12 bibliography keys against the paper's
+citation keys. Ran pdfLaTeX, Biber, and two final pdfLaTeX passes. Biber
+processed 12 citation keys, and text extracted from the rebuilt 12-page
+PDF contained 12 numbered references. The existing duplicate page
+destination warning remained.
+
+## 2026-12-01 - Canvas bundle bibliography review
+
+Confirmed that the staged and working-tree versions of the bibliography
+have one NumPy entry with the reviewed v2.2 URL and that the
+remaining-references TODO is gone.
+Excluded the unused duck, signature, and logo images from staging after
+checking the LaTeX source and the empty logo setting.
+
+Actual verification: rebuilt with pdfLaTeX and Biber. Biber processed
+12 citation keys and reported no duplicates. The rebuilt PDF contains
+12 numbered references.
+
+## 2026-12-01 - Canvas bundle title page and placeholders
+
+Updated the title page with the supplied institution, supervisor, and
+submission date. Removed the three unused sample images and staged the
+two empty experiment placeholders at the user's request.
+
+Actual verification: five pytest tests passed. Biber processed 12
+citation keys without duplicates. The rebuilt 12-page PDF contains the
+requested title-page text and 12 numbered references. The existing
+duplicate page destination warning remained.
+
+Checked: I reviewed the staged diff, confirmed the title-page details and bibliography, and verified that the paper does not claim unrun parameter-sweep results. I reviewed the verification report showing all five tests passed and 12 references were built. I understand the 12-page PDF is a work in progress and still needs to reach 25–30 pages; the duplicate page destination warning remains.
