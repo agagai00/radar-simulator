@@ -1,0 +1,22 @@
+\section{Baseline verification}
+
+The repository test suite collected five tests and all five passed using
+Python 3.14.4 and pytest 9.1.1. Each test checks a specific baseline behavior.
+\begin{itemize}
+    \item Target position at time zero and at a later time under constant velocity.
+    \item Noise-free measurements with updates every step and every other step.
+    \item Repeatability with seed 42, a different sequence with seed 43, and
+          preservation of the noisy measurement between updates.
+    \item Euclidean error for constructed pairs at and between updates.
+    \item A \texttt{ValueError} when the position sequences have different lengths.
+\end{itemize}
+The noise test checks these seeded examples. Estimating noise statistics and
+comparing accuracy across parameter settings are part of the planned experiments.
+
+\section{Parameter sweep results pending}
+
+\textbf{TODO.} Add the actual settings, run duration, time step, random
+seeds, error summaries and plots after the sweeps have been implemented and
+run. Report the errors at sensor updates and between updates for each
+tested setting. The repository currently contains the baseline tests and
+empty sweep source and test files. Experimental outputs are pending.

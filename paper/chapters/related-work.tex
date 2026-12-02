@@ -1,0 +1,25 @@
+MIT Lincoln Laboratory's introductory radar course covers detection in
+noise, tracking, and parameter estimation \cite{mit-radar-course}.
+Its companion repository provides interactive Jupyter notebooks on radar
+topics \cite{mit-radar-notebooks}. The NASA NISAR short-course syllabus
+describes imaging radar topics such as image formation and scattering
+\cite{nasa-radar-course}. This project studies the timing and accuracy of
+position reports for one moving target.
+
+MathWorks describes measurement-level radar simulation in terms of
+generated detections, tracks, and measurement errors \cite{mathworks-measurement}.
+The project uses this level of abstraction to study position error. Its
+baseline represents a sensor update as a direct Cartesian position sample
+with additive noise. It assumes a measurement is available at every
+scheduled update.
+
+The NumPy normal-distribution documentation defines the mean and standard
+deviation used to parameterise Gaussian draws \cite{numpy-normal}. The
+baseline uses a zero mean and the same standard deviation on both axes.
+That choice defines the simulated noise and would require calibration to
+represent a particular physical sensor.
+
+The NIST/SEMATECH handbook discusses random error and bias as components of
+measurement uncertainty \cite{nist-uncertainty}. In this project, the noise
+standard deviation is a simulation input. Position error is computed from
+the simulated measurements and known target positions.
