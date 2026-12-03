@@ -14,6 +14,25 @@ models constant-velocity motion, adds optional seeded Gaussian noise on each
 measurement update, holds the latest measurement between updates, and
 computes Euclidean position error at every step.
 
+## Run the interactive simulator
+
+From the repository root, with project dependencies installed:
+
+```powershell
+$env:PYTHONPATH = 'src'
+.\.venv\Scripts\python.exe -m radar_simulator.visualization
+```
+
+On macOS or Linux, use `PYTHONPATH=src .venv/bin/python -m radar_simulator.visualization`.
+Use the time slider or Play/Pause to compare the true and held positions.
+The view requires a graphical Matplotlib backend.
+
+Use `--noise-std` (metres per coordinate), `--update-interval` (seconds),
+`--speed` (metres per second), `--duration` (seconds), and `--seed` to
+configure a run. Defaults are 1 m, 3 seconds, 5 m/s, 20 seconds, and seed 42.
+Duration and update interval take positive whole seconds, and the seed
+takes a nonnegative integer.
+
 ## Research Questions
 
 1. How does measurement noise affect target position accuracy?
