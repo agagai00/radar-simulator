@@ -3,7 +3,18 @@
 Record what AI helped with and what was actually checked.
 Do not report a check as completed until it has been performed.
 
-## Latest status — 2026-11-13
+## Code authorship
+
+Abdullah Gagai selected the research questions and implemented the three
+baseline simulation functions. His Issue #5 Checked line below records
+his implementation, review, and confirmation that the five tests passed.
+Codex added the baseline automated tests and pytest import configuration,
+as recorded in the Issue #5 entry. For Issue #7, Codex helped to draft and
+revised the parameter-sweep implementation and tests under Abdullah's
+direction. Abdullah confirmed that he reviewed and tested both. Codex
+also verified the sweep outputs and contributed to the paper and wiki.
+
+## Wiki and reading review — 2026-11-13
 
 The user added their own writing to the wiki's Log, Design, and Reading pages.
 The dated Log entry records reading, planning, a reported VS Code sidebar
@@ -267,3 +278,70 @@ requested title-page text and 12 numbered references. The existing
 duplicate page destination warning remained.
 
 Checked: I reviewed the staged diff, confirmed the title-page details and bibliography, and verified that the paper does not claim unrun parameter-sweep results. I reviewed the verification report showing all five tests passed and 12 references were built. I understand the 12-page PDF is a work in progress and still needs to reach 25–30 pages; the duplicate page destination warning remains.
+
+## 2026-12-01 - Approved sources for planned sweeps
+
+The user confirmed reviewing and approving two NIST handbook sections,
+NumPy's Random Generator documentation, and two Matplotlib documentation
+pages. Codex checked the five source pages, cited them in the Method
+chapter, and recorded their relevance in the local wiki's Reading.md.
+The method describes seeded generation in the baseline and keeps the
+parameter sweeps and plots planned.
+
+Actual verification: checked that the 17 bibliography keys were unique
+and that all 17 citation keys resolved. Rebuilt with pdfLaTeX and Biber.
+Biber processed 17 citation keys without duplicates, and the final
+12-page PDF contained 17 numbered references. The existing duplicate
+page destination warning for page.1 remained.
+
+## 2026-12-01 - Verified parameter sweep results
+
+Codex checked the default settings and reran the sweeps into a temporary
+directory. The run reproduced both CSVs byte-for-byte and all three plots
+pixel-for-pixel, with 360 runs across 12 conditions and seeds 0–29 at
+each condition. Updated the report and local wiki with the measured
+RMSEs, figures, and limits of the one-factor comparisons.
+
+Actual verification: the initial pytest run hit a temp-directory permission
+error. With a fresh pytest temp directory and Matplotlib's Agg backend,
+all 15 tests passed. pdfLaTeX and Biber rebuilt the 14-page PDF with the
+three figures and 17 citation keys. The duplicate page destination and
+overfull-line warnings appeared in the final LaTeX log.
+
+## 2026-12-02 - Implementation documentation
+
+At the author's request, Codex inspected the simulation and sweep code,
+tests, CSVs, figures, paper, and local wiki. Codex expanded the Method
+chapter to describe the implementation, metrics, and output files, and
+revised the authorship note to reflect the recorded Issue #5 contributions.
+
+Actual verification: all 15 pytest tests passed. A temporary rerun of
+360 seeded runs across 12 conditions reproduced both CSVs byte-for-byte
+and all three plots pixel-for-pixel. Codex inspected the plot labels,
+units, and legends and verified each sweep figure appears once in Results.
+pdfLaTeX and Biber rebuilt the 15-page PDF with 17 numbered references.
+The duplicate page.1 destination and overfull-line warnings remained,
+and Biber's Perl runtime fell back to the C locale.
+
+## 2026-12-02 - Wiki sweep descriptions and provenance
+
+Codex checked the sweep and noise-generation code, inspected all three
+plots, and verified that the wiki plot copies match the paper files by
+hash. Updated Reading.md to describe the completed RMSE plots and
+Results.md to record that the verified sweep code is still uncommitted.
+Git HEAD contains empty sweep source and test files, so the run revision
+is pending the reviewed commit.
+
+Checked: I reviewed the `Reading.md`, `Results.md`, and `AGENT-LOG.md` changes; confirmed the summaries describe the completed RMSE sweeps and plots, the results record the verified settings and limitations, and the sweep revision is correctly marked pending until commit. I reviewed the authorship notes and confirmed the 15 tests passed.
+
+Checked: I reviewed the current 15-page paper PDF and confirmed it looks good as a work in progress so far
+
+## 2026-12-02 - Sweep and paper commits pushed
+
+After the wiki provenance entry above, the sweep implementation, tests,
+CSVs, and plots were committed as `7793ada`. The reviewed paper updates,
+compiled PDF, and log were committed as `47544be`. Both commits were
+pushed to `origin/issue-7-parameter-sweeps-next`. The wiki Results page
+now records the sweep commit.
+
+Checked: I reviewed the AGENT-LOG follow-up and confirmed it preserves the earlier entry as history and records sweep commit 7793ada and paper commit 47544be as pushed to issue-7-parameter-sweeps-next. The reported git diff --check passed; no experiment results or munger.py changes were included.

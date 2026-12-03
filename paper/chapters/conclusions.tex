@@ -1,12 +1,13 @@
-The implemented baseline produces separate true and held measured
-positions and a Euclidean error for every simulated step. The five passing
-tests establish the expected behavior for the cases they exercise. The
-three research questions remain open pending the planned sweeps and
-analysis.
+Across the tested settings, increasing measurement noise increased
+update-step RMSE. Less frequent updates and faster target motion increased
+between-update RMSE while update-step RMSE stayed near 1.4 m in the
+interval and speed sweeps. The held position grows older between updates,
+and faster targets travel farther during that time.
 
-\textbf{TODO.} Revise this chapter after the experiments to state what the
-recorded results show for each research question and the limits of those
-findings.
+These comparisons apply to the tested levels in a single-target,
+constant-velocity Cartesian simulation. The sweeps varied one factor at
+a time, so interactions among noise, update interval, and speed remain
+unmeasured. Physical radar accuracy would require separate validation.
 
 A future extension could compare held measurements with position estimates
 from a Kalman filter. Pei et al. introduce Kalman filtering for state
