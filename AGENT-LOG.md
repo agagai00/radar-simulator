@@ -335,3 +335,13 @@ is pending the reviewed commit.
 Checked: I reviewed the `Reading.md`, `Results.md`, and `AGENT-LOG.md` changes; confirmed the summaries describe the completed RMSE sweeps and plots, the results record the verified settings and limitations, and the sweep revision is correctly marked pending until commit. I reviewed the authorship notes and confirmed the 15 tests passed.
 
 Checked: I reviewed the current 15-page paper PDF and confirmed it looks good as a work in progress so far
+
+## 2026-12-02 - Sweep and paper commits pushed
+
+After the wiki provenance entry above, the sweep implementation, tests,
+CSVs, and plots were committed as `7793ada`. The reviewed paper updates,
+compiled PDF, and log were committed as `47544be`. Both commits were
+pushed to `origin/issue-7-parameter-sweeps-next`. The wiki Results page
+now records the sweep commit.
+
+Checked: I reviewed the AGENT-LOG follow-up and confirmed it preserves the earlier entry as history and records sweep commit 7793ada and paper commit 47544be as pushed to issue-7-parameter-sweeps-next. The reported git diff --check passed; no experiment results or munger.py changes were included.
