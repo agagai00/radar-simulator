@@ -1,22 +1,83 @@
-\section{Baseline verification}
+\section{Verification}
 
-The repository test suite collected five tests and all five passed using
-Python 3.14.4 and pytest 9.1.1. Each test checks a specific baseline behavior.
-\begin{itemize}
-    \item Target position at time zero and at a later time under constant velocity.
-    \item Noise-free measurements with updates every step and every other step.
-    \item Repeatability with seed 42, a different sequence with seed 43, and
-          preservation of the noisy measurement between updates.
-    \item Euclidean error for constructed pairs at and between updates.
-    \item A \texttt{ValueError} when the position sequences have different lengths.
-\end{itemize}
-The noise test checks these seeded examples. Estimating noise statistics and
-comparing accuracy across parameter settings are part of the planned experiments.
+The test suite passed all 15 tests, covering the baseline motion,
+measurement and error routines as well as sweep settings, reproducibility,
+and output generation.
 
-\section{Parameter sweep results pending}
+\section{Parameter sweep results}
 
-\textbf{TODO.} Add the actual settings, run duration, time step, random
-seeds, error summaries and plots after the sweeps have been implemented and
-run. Report the errors at sensor updates and between updates for each
-tested setting. The repository currently contains the baseline tests and
-empty sweep source and test files. Experimental outputs are pending.
+The run produced 360 rows across 12 sweep conditions, with seeds 0--29
+reused at each condition. Each run sampled 101 times from 0 to 100 seconds
+at 1-second steps. The target started at the origin and moved along the
+positive \(x\)-axis at the specified speed. The reference setting was
+1 m noise standard deviation per coordinate, a 5-step update interval,
+and 10 m/s target speed. Each sweep varied one factor while holding the
+others at that setting, so the reference setting appears in all three sweeps.
+
+Table~\ref{tab:sweep-rmse} reports the mean of the 30 per-run RMSEs for
+all steps, update steps, and steps between updates. Figures~\ref{fig:noise-sweep},
+\ref{fig:update-sweep}, and \ref{fig:speed-sweep} show the same means with
+error bars of one sample standard deviation across seeds.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean per-run position RMSE in metres across seeds 0--29.}
+\label{tab:sweep-rmse}
+\begin{tabular}{lrrrr}
+\hline
+Swept factor & Level & All steps & At updates & Between updates \\
+\hline
+Noise SD (m) & 0 & 24.37 & 0.00 & 27.39 \\
+ & 1 & 24.45 & 1.42 & 27.46 \\
+ & 2 & 24.61 & 2.85 & 27.61 \\
+ & 5 & 25.57 & 7.12 & 28.49 \\
+\hline
+Update interval (steps) & 1 & 1.41 & 1.41 & --- \\
+ & 2 & 7.19 & 1.41 & 10.12 \\
+ & 5 & 24.45 & 1.42 & 27.46 \\
+ & 10 & 53.13 & 1.40 & 56.28 \\
+\hline
+Target speed (m/s) & 0 & 1.43 & 1.42 & 1.43 \\
+ & 5 & 12.31 & 1.42 & 13.81 \\
+ & 10 & 24.45 & 1.42 & 27.46 \\
+ & 20 & 48.80 & 1.42 & 54.83 \\
+\hline
+\end{tabular}
+\end{table}
+
+With the update interval and speed fixed, raising the noise standard
+deviation from 0 to 5 m increased update-step RMSE from 0.00 to 7.12 m.
+Between-update RMSE was already 27.39 m with zero noise and reached
+28.49 m at 5 m noise.
+
+At 1 m noise and 10 m/s, increasing the update interval from 1 to 10
+steps reduced the update rate from 1 to 0.1 Hz and increased all-step
+RMSE from 1.41 to 53.13 m. Update-step RMSE stayed between 1.40 and
+1.42 m at the tested intervals. At the 1-step interval every sample was
+an update, so between-update RMSE is undefined.
+
+At 1 m noise and a 5-step interval, increasing speed from 0 to 20 m/s
+raised between-update RMSE from 1.43 to 54.83 m. Update-step RMSE was
+1.42 m to two decimal places at every tested speed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/noise_sweep.png}
+\caption{RMSE by measurement noise standard deviation with a 5-step update interval and a target speed of 10 m/s.}
+\label{fig:noise-sweep}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/update_interval_sweep.png}
+\caption{RMSE by sensor update interval with 1 m noise standard deviation and a target speed of 10 m/s. Every step is an update at an interval of one step.}
+\label{fig:update-sweep}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/target_speed_sweep.png}
+\caption{RMSE by target speed with 1 m noise standard deviation and a 5-step update interval.}
+\label{fig:speed-sweep}
+\end{figure}
+\clearpage

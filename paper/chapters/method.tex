@@ -6,9 +6,9 @@ the true position at time \(t\) seconds as
 \[
     \mathbf{p}(t)=\mathbf{p}_0+\mathbf{v}t.
 \]
-The target speed is the magnitude \(\lVert\mathbf{v}\rVert_2\). The
-measurement routine receives the sequence of true positions for the chosen
-sample times.
+The target speed is the magnitude \(\lVert\mathbf{v}\rVert_2\).
+The sweep driver calls \texttt{target\_position} at each sample time and
+passes the resulting coordinate pairs to the measurement routine.
 
 \section{Sensor updates and measurement noise}
 
@@ -20,8 +20,12 @@ to an update period of \(k\Delta t\) seconds and a rate of
 
 At each update step \(j\), the routine adds independent zero-mean Gaussian
 draws with standard deviation \(\sigma\) to the two true coordinates. The
-noise setting defaults to zero. An optional seed initializes the NumPy
-random generator so a run can be repeated with the same inputs. At each step
+noise setting defaults to zero. The routine passes the optional seed to
+NumPy's \texttt{default\_rng} \cite{numpy-random-generator}. Reusing a
+seed with the same inputs and software environment allows the run to be
+repeated. The generator is created once per call to
+\texttt{sample\_and\_hold\_measurements}, and the routine draws two
+values only on update steps. At each step
 \(i\), the recorded measurement \(\mathbf{m}_i\) is the most recent noisy
 position sample, with \(j=k\lfloor i/k\rfloor\).
 The hold preserves both the sampled position and its noise until the next
@@ -37,10 +41,13 @@ The error is expressed in metres. The routine returns one error series. The
 update schedule identifies which errors occur at updates and which occur
 between them.
 
-One proposed summary is the root mean square of the error magnitudes
-\cite{nist-rms}. For a group of \(n\) samples, the position RMSE is the
-square root of the mean of the squared \(e_i\) values, expressed in metres.
-It can be computed separately for update steps and steps between updates.
+For each run, the sweep driver records the sample count, arithmetic mean
+error, and root mean square error (RMSE) for three groups of steps: all
+steps, updates, and steps between updates. For a nonempty group \(G\),
+the mean is \(\sum_{i\in G}e_i/|G|\) and the RMSE is
+\(\sqrt{\sum_{i\in G} e_i^2/|G|}\) \cite{nist-rms}. Both are
+expressed in metres. When the sensor updates every step, the
+between-update group is empty and its metrics are blank in the CSVs.
 
 For regular steps, the model gives
 \(\mathbf{p}(t_i)-\mathbf{m}_i = \mathbf{v}(i-j)\Delta t-\boldsymbol{\varepsilon}_j\),
@@ -49,10 +56,48 @@ At an update, the error magnitude is the norm of the noise vector. With
 noise disabled, the error between updates equals the distance travelled since
 the last sample. These relationships follow from the model equations.
 
-\section{Planned experiments}
+\section{Parameter sweeps}
 
-The planned sweeps vary measurement noise, update interval and target speed
-one at a time while holding the other settings fixed. Runs with noise will
-be repeated using recorded seeds. The intended comparisons use update-step
-and between-update errors separately. Trajectory plots will show the true
-and held measured positions as distinct series.
+The NIST/SEMATECH handbook describes experimental design in terms of
+controlled input factors and measured responses \cite{nist-experimental-design}.
+The driver varies one factor at a time around a reference setting of
+1 m noise standard deviation per coordinate, a 5-step update interval,
+and a target speed of 10 m/s. The levels are 0, 1, 2, and 5 m for noise;
+1, 2, 5, and 10 steps for the update interval; and 0, 5, 10, and 20 m/s
+for speed. The driver generates the trajectory once per condition, from
+\((0,0)\) with velocity \((v,0)\), where \(v\) is the specified speed.
+The time grid includes both endpoints, giving 101 samples at 1-second
+intervals from 0 to 100 seconds.
+
+The handbook's discussion of completely randomized designs illustrates
+replication at each level of a factor \cite{nist-randomized-designs}. At
+each setting, the driver runs the measurement and error routines once
+per seed, using seeds 0--29 in order. This gives 360 runs across 12 sweep
+conditions, with the reference configuration present in all three sweeps.
+
+\section{Data and figure generation}
+
+Run \texttt{python -m radar\_simulator.experiments} from the repository
+root with \texttt{src} on the Python module search path.
+
+\path{results/parameter_sweep_runs.csv} contains one row per condition and
+seed, including settings, sample counts, mean errors, and RMSEs.
+
+\path{results/parameter_sweep_summary.csv} groups runs by sweep and
+factor level. Each row records the seed list, repetition count, and mean
+and sample standard deviation of the per-run RMSEs for each step group.
+
+The plotting routine sorts conditions by factor level within each sweep.
+Matplotlib plots the mean RMSE for each step group with error bars of one
+sample standard deviation across seeds \cite{matplotlib-quick-start}.
+Missing values are omitted from the plotted series. The routine uses
+\texttt{Figure.savefig} \cite{matplotlib-savefig} to save
+\path{noise_sweep.png}, \path{update_interval_sweep.png}, and
+\path{target_speed_sweep.png} in \path{paper/figures/}.
+
+\section{Implementation and verification record}
+
+Abdullah Gagai selected the research questions and implemented the three
+baseline simulation functions. Codex contributed the baseline automated
+tests and pytest configuration, assisted with the method documentation,
+and ran the tests and sweep reproduction checks described in the project log.
