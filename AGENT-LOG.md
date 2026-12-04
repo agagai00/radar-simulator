@@ -359,3 +359,16 @@ request. All 24 tests passed after the fix, and seed zero generated a run
 successfully. Codex also documented the launch command in README.md.
 
 Checked: I reviewed the Issue #10 changes, including the visualizer, seed validation, README instructions, and AGENT-LOG attribution. I reviewed the report showing 24 tests passed and `git diff --check` passed. I also ran the GUI and checked the slider, play/pause behavior, visible measurements, and return to Play at the end. Nothing has been staged, committed, or pushed.
+
+## 2026-12-04 - Reading and citation audit
+
+Codex checked the local wiki, bibliography, in-text citations, and Git
+history. The five December 1 sources already appeared in Reading.md and
+the paper. Codex checked the six Matplotlib visualization pages, compared
+them with the Issue #10 code, and added them to the confirmed-reading
+section. The user clarified that the reading and review date was
+December 3, 2026, and that the links were shared on December 4. The
+existing unconfirmed candidates retain that status. The paper covers the sweep
+plots, so the interactive references were recorded in the wiki.
+
+Checked: I reviewed the Reading.md updates and the AGENT-LOG.md date correction. I confirm that I read and reviewed all six Matplotlib visualization sources on December 3, 2026, and shared the links on December 4. The log correctly dates the audit to December 4. I reviewed Codex’s report that git diff --check passed in both repositories. Nothing has been staged, committed, or pushed.
