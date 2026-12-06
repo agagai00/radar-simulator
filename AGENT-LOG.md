@@ -404,3 +404,17 @@ paper and have matching wiki copies. pdfLaTeX and Biber produced a
 21-page PDF with 23 printed references. The duplicate page destination
 warning cleared. Two overfull boxes and a Perl locale fallback remained.
 No tests were run for this documentation update.
+
+## 2026-12-06 - README refresh
+
+Codex fast-forwarded local main to GitHub's `9c495d0` and created
+`update-project-readme`. Codex updated README.md to describe the merged
+deliverables, architecture, existing screenshots, setup and usage,
+research links, and model limitations. The README attributes the
+24-test result and GUI checks to the earlier verification record.
+
+Actual verification: checked the documented options against the source,
+the milestones against Git history, and the screenshot and report paths
+against tracked files. No tests were run, as requested.
+
+Checked: I reviewed the README.md and AGENT-LOG.md changes and approve them.
