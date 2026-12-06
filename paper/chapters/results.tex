@@ -1,8 +1,28 @@
-\section{Verification}
+\section{Software testing and verification}
 
-The test suite passed all 15 tests, covering the baseline motion,
-measurement and error routines as well as sweep settings, reproducibility,
-and output generation.
+The recorded Issue~\#10 verification passed 24 pytest cases using
+Matplotlib's Agg backend. This total includes 15 baseline and sweep
+cases and nine visualizer cases.
+
+\begin{description}
+  \item[Simulation core (5 cases).] Known positions at two times check
+  the motion calculation. Tests check measurement holding, seeded
+  noise repeatability, Euclidean error for known coordinate pairs, and
+  rejection of unequal sequence lengths.
+  \item[Batch sweeps (10 cases).] Tests cover reproducibility and file
+  creation, fixed settings for each one-factor sweep, separate error
+  summaries, and missing between-update metrics at a one-step interval.
+  Six parameterized cases check invalid sweep inputs.
+  \item[Interactive view (9 cases).] Tests check a known noise-free run,
+  reproducible seeded data, and rejection of invalid noise, interval,
+  and seed values. A headless test checks figure creation and the call
+  to display the figure.
+\end{description}
+
+Gagai separately reported launching the GUI and checking the slider,
+Play/Pause, visible noisy and held measurements, and the return to Play
+at the end. These checks exercised the window and its controls. The
+24-case result comes from prior verification recorded in the project log.
 
 \section{Parameter sweep results}
 
@@ -13,6 +33,8 @@ positive \(x\)-axis at the specified speed. The reference setting was
 1 m noise standard deviation per coordinate, a 5-step update interval,
 and 10 m/s target speed. Each sweep varied one factor while holding the
 others at that setting, so the reference setting appears in all three sweeps.
+The source, CSVs, and plots for these sweeps are recorded in project
+commit \texttt{7793ada} \cite{radar-simulator}.
 
 Table~\ref{tab:sweep-rmse} reports the mean of the 30 per-run RMSEs for
 all steps, update steps, and steps between updates. Figures~\ref{fig:noise-sweep},
@@ -79,5 +101,31 @@ raised between-update RMSE from 1.43 to 54.83 m. Update-step RMSE was
 \includegraphics[width=0.85\linewidth]{figures/target_speed_sweep.png}
 \caption{RMSE by target speed with 1 m noise standard deviation and a 5-step update interval.}
 \label{fig:speed-sweep}
+\end{figure}
+\clearpage
+
+\section{Interactive scenario example}
+
+These screenshots show the actual Matplotlib figure with the default
+settings. At 6 seconds the sensor updates and the readout shows a
+2.35 m position error. At 8 seconds the target has travelled another
+10 m. The held marker stays at the 6-second sample, and the readout
+shows 12.02 m of error. The frames illustrate one scenario with seed
+42. The repeated sweeps provide the comparisons across settings.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/interactive-6s.png}
+\caption{Interactive view at the 6-second update. The held marker
+represents the noisy sample at the selected time.}
+\label{fig:interactive-update}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/interactive-8s.png}
+\caption{Interactive view at 8 seconds. The target has moved, and the
+green diamond still marks the 6-second measurement.}
+\label{fig:interactive-hold}
 \end{figure}
 \clearpage

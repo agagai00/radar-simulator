@@ -1,3 +1,33 @@
+\section{Software architecture}
+
+The package has a shared simulation module and two entry points.
+The core computes coordinate pairs and errors in memory. The entry
+points handle scenario settings and presentation. Figure~\ref{fig:architecture}
+shows how the two entry points use the same model.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\fboxsep}{7pt}
+\begin{tabular}{@{}c@{\qquad}c@{}}
+\multicolumn{2}{c}{\fbox{\shortstack{\texttt{simulation.py}\\
+Target positions, seeded measurements, and errors}}}\\[3pt]
+\(\downarrow\) & \(\downarrow\)\\[3pt]
+\fbox{\shortstack{\texttt{experiments.py}\\Repeated scenarios and RMSE}} &
+\fbox{\shortstack{\texttt{visualization.py}\\Single-scenario playback}}\\[3pt]
+\(\downarrow\) & \(\downarrow\)\\[3pt]
+CSV files and RMSE plots & Figure and controls
+\end{tabular}
+\caption{Data flow from the shared simulation module. Both entry
+points call the simulation functions directly.}
+\label{fig:architecture}
+\end{figure}
+
+For a scenario, the core produces equally indexed true positions, held
+positions, and errors. The batch driver partitions the error sequence
+by update phase and calculates statistics. The interactive view reads
+the three sequences at a selected sample. Changing that sample redraws
+the view from data computed at launch and consumes no random draws.
+
 \section{Target motion}
 
 The baseline takes an initial position \(\mathbf{p}_0=(x_0,y_0)\) in metres and
@@ -74,6 +104,9 @@ replication at each level of a factor \cite{nist-randomized-designs}. At
 each setting, the driver runs the measurement and error routines once
 per seed, using seeds 0--29 in order. This gives 360 runs across 12 sweep
 conditions, with the reference configuration present in all three sweeps.
+Reusing the seed list provides the same starting generator states at
+each condition. The ordering of conditions and seeds follows the
+configured lists.
 
 \section{Data and figure generation}
 
@@ -95,9 +128,51 @@ Missing values are omitted from the plotted series. The routine uses
 \path{noise_sweep.png}, \path{update_interval_sweep.png}, and
 \path{target_speed_sweep.png} in \path{paper/figures/}.
 
+\section{Interactive scenario view}
+
+Issue \#10 adds a Matplotlib view for inspecting one scenario using the
+same target, measurement, and error functions as the sweep driver.
+The user launches \texttt{python -m radar\_simulator.visualization} from
+the repository root with \texttt{src} on the module search path. The
+launch options set the noise standard deviation per coordinate, sensor
+update interval, target speed, duration, and random seed. The defaults
+are 1 m noise, a 3-second update interval, a speed of 5 m/s, a 20-second
+duration, and seed 42. The scenario samples at one-second intervals,
+including time zero and the final second.
+
+The plot uses labelled series and markers on Cartesian axes, following
+the Matplotlib plotting approach described in its quick start guide
+\cite{matplotlib-quick-start}. The line shows the complete true path and
+the stationary plot markers show the noisy samples at all scheduled
+update times in the scenario. At the selected time, separate markers
+show the current true position and the latest held measurement. The
+status readout shows elapsed time, the time of the last measurement,
+and the Euclidean position error.
+
+The controls use Matplotlib widgets \cite{matplotlib-widgets}. The slider
+selects a whole-second sample using \texttt{valstep} and invokes a
+callback registered with \texttt{on\_changed} \cite{matplotlib-slider}.
+The callback updates the markers and readout, then calls
+\texttt{draw\_idle} to schedule a redraw on the GUI event loop. The
+Matplotlib slider example illustrates this pattern
+\cite{matplotlib-slider-example,matplotlib-event-loop}.
+
+The Play/Pause button registers a click handler via
+\texttt{on\_clicked} \cite{matplotlib-button}. It starts or stops the
+canvas timer, whose callback advances the same slider one sample per
+tick \cite{matplotlib-timer}. The timer is configured for 250
+milliseconds, while the simulation sample interval is one second.
+Playback stops at the end, and playing again from the final sample
+resets the slider to zero. Figures~\ref{fig:interactive-update} and
+\ref{fig:interactive-hold} show two sample times.
+
 \section{Implementation and verification record}
 
 Abdullah Gagai selected the research questions and implemented the three
 baseline simulation functions. Codex contributed the baseline automated
-tests and pytest configuration, assisted with the method documentation,
-and ran the tests and sweep reproduction checks described in the project log.
+tests and pytest configuration. Under Gagai's direction, Codex drafted
+and revised the sweep implementation and tests, which Gagai reviewed and
+tested. Gagai implemented the interactive view and its tests with AI
+guidance. Codex reviewed that implementation and added CLI seed validation
+and a regression test. The project log records the verification performed
+by each contributor.

@@ -1,13 +1,22 @@
 Across the tested settings, increasing measurement noise increased
 update-step RMSE. Less frequent updates and faster target motion increased
-between-update RMSE while update-step RMSE stayed near 1.4 m in the
-interval and speed sweeps. The held position grows older between updates,
-and faster targets travel farther during that time.
+between-update RMSE. In the interval and speed sweeps, update-step RMSE
+stayed near 1.4 m. The latest measurement grows older between updates.
+Faster targets travel farther during that time.
 
 These comparisons apply to the tested levels in a single-target,
 constant-velocity Cartesian simulation. The sweeps varied one factor at
 a time, so interactions among noise, update interval, and speed remain
-unmeasured. Physical radar accuracy would require separate validation.
+unmeasured. The Cartesian noise model and scheduled updates abstract
+away effects such as range-dependent accuracy, missed detections, and
+waveform processing. Physical radar accuracy requires separate
+validation.
+
+The interactive view makes the distinction between a noisy update and
+an ageing measurement visible in one configurable scenario. The
+trajectory and sensor-update markers describe the full run, and the
+selected time determines the current and held markers. The sweep CSVs
+and RMSE summaries support the comparisons over the tested levels.
 
 A future extension could compare held measurements with position estimates
 from a Kalman filter. Pei et al. introduce Kalman filtering for state

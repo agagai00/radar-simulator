@@ -372,3 +372,35 @@ existing unconfirmed candidates retain that status. The paper covers the sweep
 plots, so the interactive references were recorded in the wiki.
 
 Checked: I reviewed the Reading.md updates and the AGENT-LOG.md date correction. I confirm that I read and reviewed all six Matplotlib visualization sources on December 3, 2026, and shared the links on December 4. The log correctly dates the audit to December 4. I reviewed Codex’s report that git diff --check passed in both repositories. Nothing has been staged, committed, or pushed.
+
+## 2026-12-05 - Paper refresh from main
+
+Codex verified that local main matched GitHub at `d24ae86` and based the
+paper update on that revision. Codex checked the README, code, sweep
+outputs, wiki, and project history, then documented the interactive view
+and linked the reported sweep results to their code revision.
+
+Actual verification: pdfLaTeX and Biber built a 16-page PDF with 17
+numbered references. Text extracted from the PDF included the new
+visualizer section and sweep revision. Duplicate page destination,
+overfull-line, and Perl locale warnings remained. No tests were run
+for this documentation update, as requested.
+
+## 2026-12-06 - Paper and wiki documentation
+
+At Abdullah's request, Codex expanded the paper and local wiki using
+the implementation, committed sweep results, Git history, and prior
+verification records. Codex drew the module diagrams, captured the
+existing Matplotlib figure at the 6- and 8-second slider positions,
+and documented the prior 24 passing tests and Abdullah's GUI checks.
+The six visualization references came from Abdullah's December 3
+reading review. The paper preserves the recorded implementation and
+review contributions for Issues #5, #7, and #10.
+
+Actual verification: checked 22 distinct reviewed source URLs and
+23 unique bibliography keys with matching citations. Confirmed the
+three existing sweep plots and two new captures appear once in the
+paper and have matching wiki copies. pdfLaTeX and Biber produced a
+21-page PDF with 23 printed references. The duplicate page destination
+warning cleared. Two overfull boxes and a Perl locale fallback remained.
+No tests were run for this documentation update.
