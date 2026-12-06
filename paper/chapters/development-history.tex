@@ -1,0 +1,32 @@
+The Git history records three implementation milestones and a follow-up
+audit of the project references \cite{radar-simulator}. The implementation
+commit identifies the corresponding code, while the merge commit records
+its integration into the main branch.
+
+\begin{description}
+  \item[Issue \#5, baseline simulation.] Commit \texttt{039c824}
+  implements the target trajectory, noisy measurement hold, and Euclidean
+  position error. PR~\#6 integrated the baseline at \texttt{6da0f70}.
+  Gagai implemented the three simulation functions. Codex added the
+  baseline tests and pytest import configuration, as recorded in the
+  project log.
+
+  \item[Issue \#7, parameter sweeps.] Commit \texttt{7793ada}
+  adds the sweep driver, tests, raw and summarized CSVs, and three RMSE
+  plots. The branch also contains the report update documenting the
+  methods and findings. PR~\#9 integrated the branch at
+  \texttt{7f6bd87}. Codex drafted and revised the sweep code and tests
+  under Gagai's direction. Gagai reviewed and tested them.
+
+  \item[Issue \#10, interactive view.] Commit \texttt{75c68f1}
+  adds the Matplotlib interface, its tests, and launch instructions.
+  PR~\#11 integrated the view at \texttt{95323af}. Gagai implemented
+  the view and tests with AI guidance. Codex reviewed the feature and
+  added the command-line seed validation and its regression test.
+
+  \item[Reading audit.] PR~\#12 integrated the source audit log at
+  \texttt{d24ae86}. The wiki records the six Matplotlib visualization
+  sources Gagai read and reviewed on December 3, 2026, and shared on
+  December 4. The audit kept those sources distinct from the references
+  used for the sweep design and static RMSE plots.
+\end{description}

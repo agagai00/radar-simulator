@@ -6,9 +6,10 @@
 
 \begin{document}
 
+\hypersetup{pageanchor=false}
 \maketitle
-\input{chapters/blank-pages.tex}
-\input{chapters/acknowledgements.tex}
+\clearpage
+\hypersetup{pageanchor=true}
 \input{chapters/abstract.tex}
 \thesisTables
 \thesisBodyStart
@@ -25,8 +26,17 @@
 \chapter{Results}
 \input{chapters/results.tex}
 
+\chapter{Development History}
+\input{chapters/development-history.tex}
+
 \chapter{Conclusions}
 \input{chapters/conclusions.tex}
 
+\begingroup
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburlucpenalty}{200}
+\setcounter{biburllcpenalty}{200}
+\raggedright
 \printReferences
+\endgroup
 \end{document}
