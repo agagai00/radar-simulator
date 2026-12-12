@@ -67,20 +67,72 @@ Target speed (m/s) & 0 & 1.43 & 1.42 & 1.43 \\
 \end{tabular}
 \end{table}
 
-With the update interval and speed fixed, raising the noise standard
-deviation from 0 to 5 m increased update-step RMSE from 0.00 to 7.12 m.
-Between-update RMSE was already 27.39 m with zero noise and reached
-28.49 m at 5 m noise.
+In the noise-sweep graph, the update-step series rises most directly as
+measurement noise increases. With a 5-step interval and 10 m/s target
+speed, the update-step RMSE is 0.00 m at zero noise and 1.42, 2.85, and
+7.12 m at noise standard deviations of 1, 2, and 5 m. This is consistent
+with the measured coordinate noise being the principal error component at
+an update: each point on the series is compared when a fresh noisy
+measurement is available. The error bars are also small but grow with
+noise, with sample standard deviations of 0.17, 0.34, and 0.85 m at the
+three positive noise levels. The 1 m reference point therefore lies close
+to a low-noise update result rather than to the much larger held-position
+error.
 
-At 1 m noise and 10 m/s, increasing the update interval from 1 to 10
-steps reduced the update rate from 1 to 0.1 Hz and increased all-step
-RMSE from 1.41 to 53.13 m. Update-step RMSE stayed between 1.40 and
-1.42 m at the tested intervals. At the 1-step interval every sample was
-an update, so between-update RMSE is undefined.
+The noise graph also shows that the effect of measurement noise is much
+smaller between updates. With no noise, between-update RMSE is already
+27.39 m; it rises only to 27.46, 27.61, and 28.49 m as the noise standard
+deviation increases from 1 to 5 m. Because the measurement is held for five
+steps, the target can move away from that position independently of the
+noise added to the sample. This also explains the corresponding all-step
+series: all-step RMSE changes only from 24.37 m with no noise to 25.57 m
+at 5 m noise. The graph consequently separates two effects in the run.
+Noise is visible as a nearly proportional increase at update steps, while
+the larger all-step and between-update values are controlled mainly by
+how far the target moves while the same measurement is held.
 
-At 1 m noise and a 5-step interval, increasing speed from 0 to 20 m/s
-raised between-update RMSE from 1.43 to 54.83 m. Update-step RMSE was
-1.42 m to two decimal places at every tested speed.
+The update-rate graph shows the opposite endpoint when the interval is
+removed: changing the update interval has little effect on update-step
+accuracy but strongly changes the accuracy of all steps and of steps
+between updates. At 1 m noise and 10 m/s, update-step RMSE remains between
+1.40 and 1.42 m for intervals of 1, 2, 5, and 10 steps. Thus, a fresh
+measurement gives about the same coordinate accuracy regardless of how
+often updates begin. In contrast, all-step RMSE increases from 1.41 m at
+one step to 7.19, 24.45, and 53.13 m at intervals of 2, 5, and 10 steps.
+The update rate has therefore changed from 1 Hz to 0.1 Hz, and accuracy
+over the full trace degrades as the available measurements become more
+widely separated.
+
+The plotted between-update series makes the age of the held measurement
+explicit. It rises from 10.12 m at a 2-step interval to 27.46 m at 5 steps
+and 56.28 m at 10 steps. The 1-step condition is the limiting case: every
+sample is an update, so there are no between-update observations and that
+series is undefined. The graph also shows consistently narrow error bars,
+including all-step standard deviations of only 0.09 m at 2 steps and
+0.28 m at 10 steps. This indicates that the large differences across
+intervals are systematic changes in holding time rather than seed-to-seed
+noise alone.
+
+The target-speed graph holds the noise and update interval fixed, so its
+series isolate motion during the 5-step hold. Update-step RMSE remains
+1.42 m to two decimal places at target speeds of 0, 5, 10, and 20 m/s.
+This value matches the update-step noise level in the other sweeps and
+shows that target speed does not materially change the accuracy of a fresh
+measurement in the simplified model. The all-step and between-update
+series instead increase with speed: all-step RMSE grows from 1.43 m at
+rest to 12.31, 24.45, and 48.80 m, while between-update RMSE grows from
+1.43 m to 13.81, 27.46, and 54.83 m.
+
+The nearly linear spacing of these latter series is also clear in the
+graph. Reducing the target from 10 to 5 m/s reduces both aggregate error
+values by roughly one half, and doubling it to 20 m/s approximately doubles
+them. At zero speed, the 1 m coordinate noise remains the leading source
+of error and the all-step and between-update values are nearly equal.
+As speed rises, the target travels farther between updates; the held
+measurement becomes stale for a larger distance, and that distance becomes
+the dominant term in the aggregate RMSE. The increase is smooth and
+consistent across seeds, with all-step sample standard deviations of
+approximately 0.17 to 0.20 m across the four speeds.
 
 \begin{figure}[htbp]
 \centering
